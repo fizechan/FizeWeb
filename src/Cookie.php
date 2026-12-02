@@ -58,20 +58,21 @@ class Cookie
     }
 
     /**
-     * 获取指定 cookie 值，未设置则返回 false
+     * 获取指定 cookie 值
      *
      * 参数 `$config` :
      *   附加和设置 cookie 时相同的配置才能获取到
-     * @param string $key    cookie 名
-     * @param array  $config 附加设置
-     * @return string
+     * @param string      $key     cookie 名
+     * @param string|null $default 默认值
+     * @param array       $config  附加设置
+     * @return mixed
      */
-    public static function get(string $key, array $config = [])
+    public static function get(string $key, ?string $default = null, array $config = [])
     {
         $config = array_merge(self::$config, $config);
         $key = $config['prefix'] . $key;
         if (!isset($_COOKIE[$key])) {
-            return false;
+            return $default;
         }
         return $_COOKIE[$key];
     }
@@ -87,7 +88,7 @@ class Cookie
      */
     public static function has(string $key, array $config = []): bool
     {
-        return self::get($key, $config) !== false;
+        return self::get($key, false, $config) !== false;
     }
 
     /**
