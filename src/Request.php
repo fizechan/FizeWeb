@@ -4,6 +4,7 @@ namespace Fize\Web;
 
 /**
  * Request 请求
+ * @todo 与 Fize\Http\Request 的关系
  */
 class Request
 {
